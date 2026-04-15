@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperação de Senha - IRONWALL DEFENSE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: 
+                linear-gradient(rgba(10, 10, 30, 0.85), rgba(10, 10, 30, 0.9)),
+                url(fundo1.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0,212,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,153,255,0.15) 0%, transparent 50%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: linear-gradient(45deg, #00d4ff, #ffffff);
+            border-radius: 50%;
+            animation: float 8s infinite linear;
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .recovery-card {
+    background: rgba(10, 10, 30, 0.4);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    border-radius: 25px;
+    padding: 30px 25px;          /* ← REDUZIDO */
+    width: 100%;
+    max-width: 420px;            /* ← MENOR */
+    max-height: 92vh;            /* ← AJUSTADO */
+    overflow: hidden;            /* ← SEM SCROLL */
+    box-shadow: 
+        0 25px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(0, 212, 255, 0.15);
+    position: relative;
+}
+
+        .recovery-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00d4ff, #0099ff, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #00d4ff); }
+            to { filter: drop-shadow(0 0 20px #00d4ff); }
+        }
+
+        .subtitle {
+            color: #a0c0ff;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            color: #00d4ff;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00d4ff;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(15px);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: rgba(160, 160, 255, 0.7);
+        }
+
+        .form-control.error {
+            border-color: #ff4444;
+            box-shadow: 0 0 15px rgba(255, 68, 68, 0.4);
+        }
+
+        .code-input {
+            letter-spacing: 0.5em;
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 12px;
+            color: #00d4ff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background: rgba(0, 255, 127, 0.25);
+            border: 1px solid rgba(0, 255, 127, 0.5);
+            color: #aaffaa;
+        }
+
+        .error {
+            background: rgba(255, 68, 68, 0.25);
+            border: 1px solid rgba(255, 68, 68, 0.5);
+            color: #ffaaaa;
+        }
+
+        .password-match {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: #00ff88;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        .password-match.mismatch {
+            color: #ff4444;
+        }
+
+        @media (max-width: 480px) {
+            .recovery-card {
+                padding: 25px 20px;
+                margin: 10px;
+                max-height: 95vh;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            /* 👇 ADICIONE ESTE CSS (no final do <style>) */
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: rgba(0, 212, 255, 0.2);
+    border-color: #00d4ff;
+    color: #ffffff;
+    transform: translateX(-5px);
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+}
+
+.back-btn i {
+    font-size: 1.1rem;
+}
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="recovery-card">
+            <div class="back-btn" onclick="goToLogin()">
+        <i class="fas fa-arrow-left"></i>
+    </div>
+            <div class="header">
+                <h1 class="logo">IRONWALL</h1>
+                <p class="subtitle">DEFENSE SYSTEM</p>
+            </div>
+
+            <!-- ETAPA 1: Email -->
+            <div id="step1" class="step active">
+                <h2 class="step-title">1. Recuperação de Senha</h2>
+                <div id="message1" class="message"></div>
+                
+                <div class="form-group">
+                    <label for="recoveryEmail"><i class="fas fa-envelope"></i> Email de Recuperação</label>
+                    <input type="email" id="recoveryEmail" class="form-control" placeholder="seu@email.com" required>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="sendCode()">
+                    <i class="fas fa-paper-plane"></i> Enviar Código
+                </button>
+            </div>
+
+            <!-- ETAPA 2: Código + Nova Senha -->
+            <div id="step2" class="step">
+                <h2 class="step-title">2. Verificar Código</h2>
+                <div id="message2" class="message"></div>
+                
+                <div class="form-group">
+                    <label for="verificationCode"><i class="fas fa-key"></i> Código de Verificação (6 dígitos)</label>
+                    <input type="text" id="verificationCode" class="form-control code-input" placeholder="123456" maxlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword"><i class="fas fa-lock"></i> Nova Senha</label>
+                    <input type="password" id="newPassword" class="form-control" placeholder="Nova senha (mín. 8)" minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword"><i class="fas fa-lock-open"></i> Confirmar Nova Senha</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Confirme a senha" minlength="8" required>
+                    <i class="fas fa-check-circle password-match" id="passwordMatch"></i>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="resetPassword()">
+                    <i class="fas fa-shield-alt"></i> Redefinir Senha
+                </button>
+            </div>
+
+            <!-- Sucesso -->
+            <div id="step3" class="step">
+                <div style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: #00ff88; margin-bottom: 20px;"></i>
+                    <h2 class="step-title" style="color: #00ff88;">Senha redefinida com sucesso!</h2>
+                    <p style="color: #a0c0ff; margin-bottom: 30px;">Você pode fazer login com sua nova senha.</p>
+                    <a href="login.html" class="btn-secondary">
+                        <i class="fas fa-sign-in-alt"></i> Voltar ao Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    
+    function goToLogin() {
+    // Confirma se quer voltar
+    if (confirm('Deseja voltar para a tela de login?')) {
+        window.location.href = 'login.html';
+    }
+}
+    // Variáveis globais
+    let verificationCode = '';
+    let currentStep = 1;
+
+    // Partículas
+    function createParticles() {
+        const container = document.getElementById('particles');
+        container.innerHTML = ''; // Limpa partículas antigas
+        for (let i = 0; i < 60; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            container.appendChild(particle);
+        }
+    }
+
+    // Mostrar mensagem
+    function showMessage(stepId, message, type) {
+        const messageEl = document.getElementById(`message${stepId}`);
+        messageEl.textContent = message;
+        messageEl.className = `message ${type}`;
+        messageEl.style.display = 'block';
+        
+        setTimeout(() => {
+            messageEl.style.display = 'none';
+        }, 5000);
+    }
+
+    // ETAPA 1: Enviar código
+    function sendCode() {
+        const email = document.getElementById('recoveryEmail').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!email) {
+            showMessage(1, 'Por favor, insira seu email.', 'error');
+            return;
+        }
+
+        if (!emailRegex.test(email)) {
+            showMessage(1, 'Por favor, insira um email válido.', 'error');
+            return;
+        }
+
+        // CÓDIGO FIXO PARA TESTE: 123456
+        verificationCode = '123456';  
+        console.log(`🔑 CÓDIGO: 123456 para ${email}`);
+
+        showMessage(1, 'Código: 123456 enviado para seu email!', 'success');
+        
+        setTimeout(() => {
+            switchStep(2);
+        }, 1500);
+    }
+
+    // ETAPA 2: Redefinir senha (AGORA NO ESCOPO CORRETO!)
+    function resetPassword() {
+        const code = document.getElementById('verificationCode').value.trim();
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        console.log('🔍 Verificando código:', code, 'esperado:', verificationCode); // DEBUG
+
+        // Validar código
+        if (code !== verificationCode) {
+            showMessage(2, 'Código de verificação incorreto.', 'error');
+            return;
+        }
+
+        // Validar senha
+        if (newPassword.length < 8) {
+            showMessage(2, 'A senha deve ter pelo menos 8 caracteres.', 'error');
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            showMessage(2, 'As senhas não coincidem.', 'error');
+            return;
+        }
+
+        // Sucesso!
+        showMessage(2, 'Senha redefinida com sucesso!', 'success');
+        setTimeout(() => {
+            switchStep(3);
+        }, 1500);
+    }
+
+    // Trocar etapas
+    function switchStep(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById(`step${step}`).classList.add('active');
+        currentStep = step;
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', function() {
+        createParticles();
+
+        const newPassword = document.getElementById('newPassword');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const passwordMatch = document.getElementById('passwordMatch');
+
+        function checkPasswordMatch() {
+            if (confirmPassword.value && newPassword.value === confirmPassword.value) {
+                passwordMatch.style.display = 'block';
+                passwordMatch.className = 'fas fa-check-circle password-match';
+                confirmPassword.classList.remove('error');
+            } else if (confirmPassword.value) {
+                passwordMatch.style.display = 'block';
+                passwordMatch.className = 'fas fa-times-circle password-match mismatch';
+                confirmPassword.classList.add('error');
+            } else {
+                passwordMatch.style.display = 'none';
+            }
+        }
+
+        newPassword.addEventListener('input', checkPasswordMatch);
+        confirmPassword.addEventListener('input', checkPasswordMatch);
+
+        // Máscara para código (apenas números)
+        document.getElementById('verificationCode').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').slice(0, 6);
+        });
+
+        // Enter para avançar
+        document.getElementById('recoveryEmail').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendCode();
+        });
+
+        document.getElementById('verificationCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') resetPassword();
+        });
+
+        document.getElementById('newPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') resetPassword();
+        });
+
+        document.getElementById('confirmPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') resetPassword();
+        });
+    });
+
+    // Responsividade partículas
+    window.addEventListener('resize', function() {
+        document.getElementById('particles').innerHTML = '';
+        createParticles();
+    });
+</script>
+</body>
+</html>

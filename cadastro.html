@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRONWALL DEFENSE - Cadastro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background:
+                linear-gradient(rgba(10, 10, 30, 0.85), rgba(10, 10, 30, 0.9)),
+                url('fundo1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Partículas animadas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Container principal */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Card principal com glassmorphism */
+        .cadastro-card {
+    background: rgba(10, 10, 30, 0.4);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    border-radius: 20px;
+    padding: 25px 30px;           /* ← REDUZIDO */
+    width: 100%;
+    max-width: 95vw;              /* ← 95% da tela */
+    max-height: 90vh;             /* ← 90% da altura */
+    overflow-y: auto;             /* ← Scroll interno se precisar */
+    box-shadow: 
+        0 25px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(0, 212, 255, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+        .cadastro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Header */
+        .header {
+    text-align: center;
+    margin-bottom: 25px;          /* ← REDUZIDO */
+}
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00d4ff, #0099ff, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: #a0a0ff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 400;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Grid de 2x2 para os primeiros 4 campos */
+        .form-grid {
+                display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;                    /* ← REDUZIDO */
+    margin-bottom: 20px;
+        }
+
+        /* Grid de 2x2 para os próximos 4 campos */
+        .form-grid-bottom {
+            display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;                    /* ← REDUZIDO */
+    margin-bottom: 20px; 
+        }
+
+        /* Campo de senha full width */
+        .form-group-full {
+            grid-column: 1 / -1;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00d4ff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            padding: 12px 16px;           /* ← REDUZIDO */
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 
+                0 0 20px rgba(0, 212, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-control::placeholder {
+            color: rgba(160, 160, 255, 0.6);
+        }
+
+        .form-control.error {
+            border-color: #ff4444;
+            box-shadow: 0 0 15px rgba(255, 68, 68, 0.3);
+        }
+
+        /* Botão */
+        .btn-cadastrar {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #00d4ff, #0099ff);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .btn-cadastrar:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 15px 35px rgba(0, 212, 255, 0.4),
+                0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-cadastrar:active {
+            transform: translateY(0);
+        }
+
+        .btn-cadastrar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-cadastrar:hover::before {
+            left: 100%;
+        }
+
+        /* Link de navegação */
+        .nav-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .nav-link a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Mensagens de erro/sucesso */
+        .message {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: none;
+            grid-column: 1 / -1;
+        }
+
+        .error-message {
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.5);
+            color: #ffaaaa;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 127, 0.2);
+            border: 1px solid rgba(0, 255, 127, 0.5);
+            color: #aaffaa;
+        }
+
+        /* Ícone de senha */
+        .password-match {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: #00ff88;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        .password-match.mismatch {
+            color: #ff4444;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .cadastro-card {
+                 padding: 20px 25px;       /* ← AINDA MENOR */
+        margin: 10px;
+        max-width: 98vw;
+        max-height: 95vh;
+            }
+
+            .form-grid,
+            .form-grid-bottom {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .form-group-full {
+                grid-column: 1;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .cadastro-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas animadas -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Card de cadastro -->
+        <div class="cadastro-card">
+            <div class="header">
+                <h1 class="logo">IRONWALL</h1>
+                <p class="subtitle">DEFENSE SYSTEM - REGISTRO</p>
+                <i class="fas fa-shield-alt" style="color: #00d4ff; font-size: 1.5rem; opacity: 0.7;"></i>
+            </div>
+
+            <form id="cadastroForm">
+                <!-- Mensagem de feedback -->
+                <div id="message" class="message"></div>
+
+                <!-- PRIMEIRO GRID 2x2 (4 campos) -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nome"><i class="fas fa-user"></i> Nome</label>
+                        <input type="text" id="nome" class="form-control" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sobrenome"><i class="fas fa-user-tag"></i> Sobrenome</label>
+                        <input type="text" id="sobrenome" class="form-control" placeholder="Digite seu sobrenome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpf"><i class="fas fa-id-card"></i> CPF</label>
+                        <input type="text" id="cpf" class="form-control" placeholder="000.000.000-00" maxlength="14" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="razaoSocial"><i class="fas fa-building"></i> Razão Social</label>
+                        <input type="text" id="razaoSocial" class="form-control" placeholder="Nome da empresa" required>
+                    </div>
+                </div>
+
+                <!-- SEGUNDO GRID 2x2 (4 campos) -->
+                <div class="form-grid-bottom">
+                    <div class="form-group">
+                        <label for="cnpj"><i class="fas fa-building-columns"></i> CNPJ</label>
+                        <input type="text" id="cnpj" class="form-control" placeholder="00.000.000/0000-00" maxlength="18" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cargo"><i class="fas fa-briefcase"></i> Cargo</label>
+                        <input type="text" id="cargo" class="form-control" placeholder="Ex: Gerente de TI" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="seu@email.com.br" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha"><i class="fas fa-lock"></i> Senha</label>
+                        <input type="password" id="senha" class="form-control" placeholder="Senha segura (mín. 8)" minlength="8" required>
+                    </div>
+                </div>
+
+                <!-- CONFIRMAR SENHA - FULL WIDTH (retângulo deitado) -->
+                <div class="form-group form-group-full">
+                    <label for="confirmarSenha"><i class="fas fa-lock-open"></i> Confirmar Senha</label>
+                    <input type="password" id="confirmarSenha" class="form-control" placeholder="Confirme sua senha" minlength="8" required>
+                    <i class="fas fa-check-circle password-match" id="passwordMatch"></i>
+                </div>
+
+                <!-- BOTÃO -->
+                <button type="submit" class="btn-cadastrar">
+                    <i class="fas fa-shield-alt"></i> CADASTRAR ACESSO
+                </button>
+            </form>
+
+            <div class="nav-link">
+                <a href="login.html">
+                    <i class="fas fa-arrow-left"></i> Já tenho conta
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Criar partículas animadas
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = window.innerWidth > 768 ? 80 : 40;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Máscaras para CPF e CNPJ
+        function maskCPF(cpf) {
+            return cpf
+                .replace(/\D/g, '')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        }
+
+        function maskCNPJ(cnpj) {
+            return cnpj
+                .replace(/\D/g, '')
+                .replace(/(\d{2})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1/$2')
+                .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+        }
+
+        // Validação em tempo real
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+
+            // Máscaras
+            document.getElementById('cpf').addEventListener('input', function(e) {
+                e.target.value = maskCPF(e.target.value);
+            });
+
+            document.getElementById('cnpj').addEventListener('input', function(e) {
+                e.target.value = maskCNPJ(e.target.value);
+            });
+
+            // Verificação de senha em tempo real
+            const senha = document.getElementById('senha');
+            const confirmarSenha = document.getElementById('confirmarSenha');
+            const passwordMatch = document.getElementById('passwordMatch');
+
+            function checkPasswordMatch() {
+                if (confirmarSenha.value && senha.value === confirmarSenha.value) {
+                    passwordMatch.style.display = 'block';
+                    passwordMatch.className = 'fas fa-check-circle password-match';
+                    confirmarSenha.classList.remove('error');
+                } else if (confirmarSenha.value) {
+                    passwordMatch.style.display = 'block';
+                    passwordMatch.className = 'fas fa-times-circle password-match mismatch';
+                    confirmarSenha.classList.add('error');
+                } else {
+                    passwordMatch.style.display = 'none';
+                }
+            }
+
+            senha.addEventListener('input', checkPasswordMatch);
+            confirmarSenha.addEventListener('input', checkPasswordMatch);
+
+            // Validação do formulário
+            const form = document.getElementById('cadastroForm');
+            const message = document.getElementById('message');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                  // Resetar erros
+                document.querySelectorAll('.form-control').forEach(input => {
+                    input.classList.remove('error');
+                });
+                message.style.display = 'none';
+
+                let isValid = true;
+                const errors = [];
+
+                // Validações
+                const nome = document.getElementById('nome').value.trim();
+                const sobrenome = document.getElementById('sobrenome').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const senhaValue = document.getElementById('senha').value;
+                const confirmarSenhaValue = document.getElementById('confirmarSenha').value;
+                const cpf = document.getElementById('cpf').value.replace(/\D/g, '');
+                const cnpj = document.getElementById('cnpj').value.replace(/\D/g, '');
+                const razaoSocial = document.getElementById('razaoSocial').value.trim();
+                const cargo = document.getElementById('cargo').value.trim();
+
+                if (nome.length < 2) {
+                    errors.push('Nome deve ter pelo menos 2 caracteres');
+                    document.getElementById('nome').classList.add('error');
+                    isValid = false;
+                }
+
+                if (sobrenome.length < 2) {
+                    errors.push('Sobrenome deve ter pelo menos 2 caracteres');
+                    document.getElementById('sobrenome').classList.add('error');
+                    isValid = false;
+                }
+
+                if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+                    errors.push('Email inválido');
+                    document.getElementById('email').classList.add('error');
+                    isValid = false;
+                }
+
+                if (senhaValue.length < 8) {
+                    errors.push('Senha deve ter pelo menos 8 caracteres');
+                    document.getElementById('senha').classList.add('error');
+                    isValid = false;
+                }
+
+                if (senhaValue !== confirmarSenhaValue) {
+                    errors.push('As senhas não coincidem');
+                    document.getElementById('confirmarSenha').classList.add('error');
+                    isValid = false;
+                }
+
+                if (cpf.length !== 11 || !/^\d{11}$/.test(cpf)) {
+                    errors.push('CPF inválido (11 dígitos)');
+                    document.getElementById('cpf').classList.add('error');
+                    isValid = false;
+                }
+
+                if (cnpj.length !== 14 || !/^\d{14}$/.test(cnpj)) {
+                    errors.push('CNPJ inválido (14 dígitos)');
+                    document.getElementById('cnpj').classList.add('error');
+                    isValid = false;
+                }
+
+                if (razaoSocial.length < 2) {
+                    errors.push('Razão social deve ter pelo menos 2 caracteres');
+                    document.getElementById('razaoSocial').classList.add('error');
+                    isValid = false;
+                }
+
+                if (cargo.length < 2) {
+                    errors.push('Cargo deve ter pelo menos 2 caracteres');
+                    document.getElementById('cargo').classList.add('error');
+                    isValid = false;
+                }
+
+                if (errors.length > 0) {
+                    message.textContent = errors.join(', ');
+                    message.className = 'message error-message';
+                    message.style.display = 'block';
+                    message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                // Simular sucesso do cadastro
+                message.textContent = 'Cadastro realizado com sucesso! Redirecionando para login...';
+                message.className = 'message success-message';
+                message.style.display = 'block';
+
+                // Efeito de loading no botão
+                const btn = document.querySelector('.btn-cadastrar');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESSANDO...';
+                btn.disabled = true;
+
+                // Redirecionar após 2 segundos
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            });
+        });
+
+        // Efeito de digitação nos inputs
+        document.querySelectorAll('.form-group').forEach(group => {
+            const input = group.querySelector('.form-control');
+            if (input) {
+                input.addEventListener('focus', function() {
+                    group.style.transform = 'scale(1.02)';
+                });
+
+                input.addEventListener('blur', function() {
+                    group.style.transform = 'scale(1)';
+                });
+            }
+        });
+
+        // Responsividade para partículas
+        window.addEventListener('resize', function() {
+            document.getElementById('particles').innerHTML = '';
+            createParticles();
+        });
+
+        // Validação de força da senha
+        document.getElementById('senha').addEventListener('input', function() {
+            const senha = this.value;
+            let strength = 0;
+
+            if (senha.length >= 8) strength++;
+            if (/[a-z]/.test(senha)) strength++;
+            if (/[A-Z]/.test(senha)) strength++;
+            if (/[0-9]/.test(senha)) strength++;
+            if (/[^a-zA-Z0-9]/.test(senha)) strength++;
+        });
+    </script>
+</body>
+</html>
